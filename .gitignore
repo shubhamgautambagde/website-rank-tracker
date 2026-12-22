@@ -1,0 +1,12 @@
+config.php
+.env
+.env.*
+!.env.example
+storage/*.sqlite*
+storage/*.log
+*.zip
+*.pem
+*.key
+credentials*
+*secret*
+.DS_Store

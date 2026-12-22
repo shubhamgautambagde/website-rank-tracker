@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rank Tracker — Live Demo</title><meta name="description" content="Rank Tracker working browser demo with clearly labeled sample data.">
+<style>:root{--bg:#f7f5ff;--card:#ffffff;--ink:#1d1836;--muted:#5d5680;--line:#e2ddf5;--accent:#6d28d9;--chip:#ede9fe;--nav:rgba(247,245,255,.88);--grad:linear-gradient(120deg,#6d28d9,#f59e0b);--hero:radial-gradient(900px 480px at 85% -10%,#fde68a,transparent),linear-gradient(180deg,#f1ecff,#f7f5ff);--shadow:rgba(109,40,217,.22)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin-left:auto;margin-right:auto;padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:var(--nav);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{font-weight:900;font-size:1.25rem;display:flex;gap:10px;align-items:center}.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#fff;flex:none}
+.links{display:flex;gap:22px;font-weight:600}.links a:hover{color:var(--accent)}
+.btn{display:inline-block;border:0;cursor:pointer;padding:12px 20px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800;box-shadow:0 10px 25px var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.small{padding:8px 14px;font-size:.9rem}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.hero{padding-top:72px;padding-bottom:56px;background:var(--hero)}
+.eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--chip);font-weight:800;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.05;margin:18px 0}h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;color:var(--muted);max-width:680px}.heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.mock{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px var(--shadow)}
+.mock h3{margin:0 0 14px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.pill{padding:2px 10px;border-radius:999px;background:var(--chip);font-weight:800;font-size:.8rem;white-space:nowrap}.up{color:#0a8a4a;font-weight:800}.down{color:#d43a3a;font-weight:800}
+section{padding-top:64px;padding-bottom:64px}h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin:0 0 10px}.sub{color:var(--muted);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card h3{margin:12px 0 8px}.icon{width:44px;height:44px;border-radius:12px;background:var(--chip);display:grid;place-items:center;color:var(--accent)}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 18px 45px var(--shadow);margin-top:26px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}input,select{padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat{background:var(--chip);border-radius:16px;padding:16px}.stat b{font-size:1.6rem;display:block}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.93rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:700;color:var(--ink)}.tab.active{background:var(--grad);color:#fff;border-color:transparent}
+.bar{height:12px;border-radius:999px;background:var(--chip);overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:var(--grad)}
+.note{background:var(--chip);border-left:4px solid var(--accent);padding:14px 16px;border-radius:12px;margin:16px 0}
+.price{font-size:2.2rem;font-weight:900}.plan.pop{border:2px solid var(--accent);transform:translateY(-6px)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}summary{cursor:pointer;font-weight:800}
+footer{padding-top:36px;padding-bottom:36px;border-top:1px solid var(--line);color:var(--muted)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:#111827;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;transition:.3s;z-index:99;max-width:90vw;text-align:center}#toast.show{transform:translateX(-50%) translateY(0)}
+.del{background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:4px 9px;color:var(--ink)}
+@media(max-width:860px){.heroGrid,.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.links{display:none;position:absolute;top:64px;left:18px;right:18px;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.links.open{display:flex}.burger{display:block}.plan.pop{transform:none}}
+</style></head><body>
+<nav><div class="wrap navin"><a class="logo" href="#top"><span class="mark">◆</span><span>Rank Tracker</span></a>
+<button class="burger" id="burger" aria-label="Open menu">☰ Menu</button>
+<div class="links" id="navLinks"><a href="#tool">Live tool</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://github.com/shubhamgautambagde/website-rank-tracker">GitHub</a></div></div></nav>
+<header class="hero" id="top"><div class="wrap heroGrid"><div><span class="eyebrow">Website Rank Tracker</span><h1>Know where you rank — <em>and how it moves.</em></h1><p class="lead">Track search positions per keyword, device, location, and language, with history, visibility, competitor comparison, and movement alerts. Honest data in, honest charts out.</p>
+<p><a class="btn" href="#tool">Try the working demo</a> <a class="btn ghost" href="#pricing">See pricing</a></p>
+<p class="sub">No sign-up. Everything on this page runs in your browser with clearly labeled sample data.</p></div>
+<div class="mock" id="mock"></div></div></header>
+<main>
+<section id="tool"><div class="wrap"><h2>Working demo tool</h2><p class="sub">Every control below works client-side. Sample metrics are simulated for demonstration — real data requires the full app plus your own data source or API keys, as explained in the notes.</p>
+<div class="tool">
+<div class="controls"><input id="domain" value="example-store.example" aria-label="Domain" style="flex:1;min-width:200px">
+<button class="btn" id="loadBtn">Load sample project</button>
+<button class="btn ghost" id="refreshBtn">Simulated refresh</button>
+<button class="btn ghost" id="copyBtn">Copy summary</button>
+<button class="btn ghost" id="csvBtn">Export CSV</button>
+<button class="btn ghost" id="jsonBtn">Export JSON</button>
+<button class="btn ghost" id="resetBtn">Reset sample</button></div>
+<p class="note"><strong>Sample data:</strong> positions below are simulated in your browser and labeled sample. The full app never scrapes a search engine and never invents a live rank — ranks come from manual entry or CSV import until you connect a compliant SERP provider (such as SerpApi or DataForSEO) with your own API key and implement its adapter.</p>
+<div class="stats" id="stats"></div>
+<div id="chart"></div>
+<div class="controls"><input id="q" placeholder="Search keywords…" aria-label="Search keywords">
+<select id="devF" aria-label="Device"><option value="">All devices</option><option>desktop</option><option>mobile</option><option>tablet</option></select>
+<select id="sortF" aria-label="Sort"><option value="pos">Sort: best position</option><option value="change">Sort: biggest gain</option><option value="kw">Sort: keyword A–Z</option></select></div>
+<div id="panel"></div>
+<h3 style="margin-top:26px">Add a keyword</h3>
+<div class="controls"><input id="newKw" placeholder="e.g. best running shoes" aria-label="Keyword" style="flex:1;min-width:200px">
+<select id="newDev" aria-label="New keyword device"><option>desktop</option><option>mobile</option><option>tablet</option></select>
+<input id="newLoc" placeholder="Location (e.g. Mumbai)" aria-label="Location">
+<input id="newPos" type="number" min="1" max="100" placeholder="Position 1–100" aria-label="Starting position">
+<button class="btn small" id="addKw">Add keyword</button></div>
+<p class="sub">Tip: click a keyword row to chart its history. Use the position box in a row to record a new observed position.</p>
+</div></div></section>
+<section id="features"><div class="wrap"><h2>What the full app does</h2><p class="sub">Verified against the PHP source in this repository.</p><div class="grid"><article class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Keyword variants</h3><p>Keyword + device + location + country + language + engine + target URL + tags, with duplicate variants rejected.</p></article><article class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></div><h3>History, visibility & buckets</h3><p>Position-change math, an internal visibility index, top-3/10/100 buckets, and inline SVG trend charts.</p></article><article class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><h3>Competitor comparison</h3><p>Record competitor positions for the same keywords and compare side by side with ahead/behind verdicts.</p></article><article class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Movement alerts</h3><p>A per-user threshold rule (default ±5) collects jumps and drops into an in-app alerts list.</p></article><article class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h3>Manual entry & CSV import</h3><p>One record per keyword per date; “not found” is stored as NULL, never 0; future dates and position 0 are rejected.</p></article><article class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><h3>Scheduled-check queue</h3><p>Daily/weekly checks queue honestly as blocked_not_connected until a compliant SERP provider adapter is connected.</p></article></div></div></section>
+<section id="pricing"><div class="wrap"><h2>Simple pricing in rupees</h2><p class="sub">Sample pricing for the self-hosted app. No payment gateway is connected in this build, so selecting a plan here only records your choice in this browser.</p><div class="grid"><article class="card plan"><h3>Free</h3><p class="price">₹0<small>/month</small></p><ul><li>1 project / 50 keywords</li><li>Manual + CSV ranks</li><li>Movement alerts list</li></ul><button class="btn" data-plan="Free">Select Free</button></article><article class="card plan pop"><h3>Growth</h3><p class="price">₹999<small>/month</small></p><ul><li>5 projects / 300 keywords</li><li>Competitor comparison</li><li>CSV export</li></ul><button class="btn" data-plan="Growth">Select Growth</button></article><article class="card plan"><h3>Agency</h3><p class="price">₹2,499<small>/month</small></p><ul><li>25 projects / 2,000 keywords</li><li>Team seats (planned)</li><li>Scheduled checks once a SERP provider is connected</li></ul><button class="btn" data-plan="Agency">Select Agency</button></article></div><p id="planMsg" class="note" hidden></p></div></section>
+<section id="faq"><div class="wrap"><h2>Frequently asked questions</h2><details><summary>Are these live Google rankings?</summary><p>No. Demo positions are simulated and labeled sample. The full app never scrapes a search engine; ranks come from manual entry or CSV import until you connect a compliant provider with your own API key.</p></details><details><summary>What is the visibility score?</summary><p>An internal index: the average of 100 × position^-0.8 across tracked keywords (#1 = 100, #3 ≈ 42, #10 ≈ 16, not found = 0). It is not a Google metric.</p></details><details><summary>How are scheduled checks handled without a provider?</summary><p>They stay honestly blocked_not_connected when due and recurring checks are re-queued, so the schedule survives until a provider adapter exists.</p></details><details><summary>Are payments and email alerts connected?</summary><p>No. Pricing is sample pricing with no checkout, and alerts are an in-app list. Both are labeled in the app.</p></details></div></section>
+</main>
+<footer><div class="wrap">Built by Shubham Bagde · Rank Tracker · Demo data is fictional and labeled sample · <a href="https://github.com/shubhamgautambagde/website-rank-tracker">View source on GitHub</a></div></footer>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+$('#burger').onclick=()=>$('#navLinks').classList.toggle('open');
+$$('#navLinks a').forEach(a=>a.onclick=()=>$('#navLinks').classList.remove('open'));
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$$('[data-plan]').forEach(b=>b.onclick=()=>{localStorage.setItem('website-rank-tracker-plan',b.dataset.plan);const m=$('#planMsg');m.hidden=false;m.textContent='You selected the '+b.dataset.plan+' plan. Honest note: no payment gateway is connected in this build, so nothing was charged and no account was created. Your choice is saved only in this browser.';toast(b.dataset.plan+' plan selected (demo only)')});
+
+const SEED=[
+ {kw:'best online store',dev:'desktop',loc:'Mumbai',hist:[18,15,14,11,9,8]},
+ {kw:'buy shoes online',dev:'mobile',loc:'Delhi',hist:[24,21,22,17,15,12]},
+ {kw:'example store reviews',dev:'desktop',loc:'Bengaluru',hist:[6,5,5,4,3,3]},
+ {kw:'affordable running shoes',dev:'mobile',loc:'Pune',hist:[31,28,25,26,21,19]},
+ {kw:'store near me',dev:'mobile',loc:'Mumbai',hist:[12,14,11,10,13,10]},
+ {kw:'premium sneakers india',dev:'desktop',loc:'Hyderabad',hist:[42,38,35,33,29,27]},
+ {kw:'discount footwear',dev:'tablet',loc:'Chennai',hist:[null,55,49,44,40,36]}];
+let rows=[],selected=0,domain='example-store.example';
+function save(){localStorage.setItem('rt-rows',JSON.stringify(rows));localStorage.setItem('rt-domain',domain)}
+function load(){try{rows=JSON.parse(localStorage.getItem('rt-rows')||'null')||JSON.parse(JSON.stringify(SEED))}catch(e){rows=JSON.parse(JSON.stringify(SEED))}domain=localStorage.getItem('rt-domain')||domain;$('#domain').value=domain}
+function latest(r){return r.hist[r.hist.length-1]}function prev(r){return r.hist[r.hist.length-2]}
+function change(r){const a=prev(r),b=latest(r);if(b==null)return null;if(a==null)return 'entered';return a-b}
+function spark(hist){const pts=hist.map((v,i)=>v==null?null:[i*(70/(hist.length-1||1)),4+(Math.min(v,50)/50)*26]);const line=pts.filter(Boolean).map(p=>p.join(',')).join(' ');
+ return `<svg width="74" height="34" viewBox="0 0 74 34"><polyline points="${line}" fill="none" stroke="#6d28d9" stroke-width="2.5" stroke-linecap="round"/></svg>`}
+function filtered(){let out=rows.map((r,i)=>({...r,i})).filter(r=>(!$('#q').value||r.kw.toLowerCase().includes($('#q').value.toLowerCase()))&&(!$('#devF').value||r.dev===$('#devF').value));
+ const s=$('#sortF').value;out.sort((a,b)=>s==='pos'?(latest(a)??999)-(latest(b)??999):s==='kw'?a.kw.localeCompare(b.kw):((change(b)==='entered'?99:change(b)??-99)-(change(a)==='entered'?99:change(a)??-99)));return out}
+function render(){const found=rows.map(latest).filter(v=>v!=null);
+ const vis=rows.length?rows.reduce((sum,r)=>sum+(latest(r)?100*Math.pow(latest(r),-0.8):0),0)/rows.length:0;
+ const gains=rows.filter(r=>{const c=change(r);return c==='entered'||c>0}).length,drops=rows.filter(r=>typeof change(r)==='number'&&change(r)<0).length;
+ $('#stats').innerHTML=[['Tracked keywords',rows.length],['Visibility (sample index)',vis.toFixed(1)],['In top 10',found.filter(v=>v<=10).length],['Up / down',gains+' ▲ / '+drops+' ▼']].map(x=>`<div class="stat"><b>${x[1]}</b>${x[0]}</div>`).join('');
+ const r=rows[selected]||rows[0];
+ if(r){const max=50,pts=r.hist.map((v,i)=>v==null?null:[30+i*(560/(r.hist.length-1||1)),20+(Math.min(v,max)/max)*150]).filter(Boolean);
+  $('#chart').innerHTML=`<h3>Position history (sample) — ${esc(r.kw)}</h3><svg viewBox="0 0 620 200" style="width:100%;height:auto;background:var(--chip);border-radius:16px"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#6d28d9" stroke-width="3" stroke-linecap="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#f59e0b"/>`).join('')}<text x="30" y="195" font-size="12" fill="currentColor">Earlier checks → latest · #1 at top</text></svg>`}
+ const list=filtered();
+ $('#panel').innerHTML=list.length?`<div class="tablewrap"><table><thead><tr><th>Keyword</th><th>Device / location</th><th>Position (sample)</th><th>Change</th><th>Trend</th><th>Record position</th><th></th></tr></thead><tbody>${list.map(r=>{const c=change(r);const label=c==='entered'?'<span class="up">entered</span>':c>0?`<span class="up">▲ ${c}</span>`:c<0?`<span class="down">▼ ${-c}</span>`:'<span>— 0</span>';
+  return `<tr data-row="${r.i}" style="cursor:pointer"><td><b>${esc(r.kw)}</b></td><td>${r.dev}<br><small>${esc(r.loc||'—')}</small></td><td><strong>${latest(r)??'Not found'}</strong></td><td>${label}</td><td>${spark(r.hist)}</td><td><input type="number" min="1" max="100" placeholder="1–100" style="width:84px;padding:7px" data-pos="${r.i}" aria-label="New position for ${esc(r.kw)}"> <button class="del" data-record="${r.i}">Save</button></td><td><button class="del" data-del="${r.i}">Delete</button></td></tr>`}).join('')}</tbody></table></div>`:'<p>No keywords match these filters.</p>';
+ $$('[data-row]').forEach(tr=>tr.onclick=e=>{if(e.target.closest('button,input'))return;selected=+tr.dataset.row;render()});
+ $$('[data-del]').forEach(b=>b.onclick=()=>{rows.splice(+b.dataset.del,1);selected=0;save();render();toast('Keyword deleted')});
+ $$('[data-record]').forEach(b=>b.onclick=()=>{const inp=document.querySelector(`[data-pos="${b.dataset.record}"]`);const v=parseInt(inp.value,10);
+  if(!v||v<1||v>100){toast('Enter a position between 1 and 100');return}rows[+b.dataset.record].hist.push(v);save();render();toast('Position recorded (sample project)')});
+ renderMock()}
+function renderMock(){$('#mock').innerHTML='<h3>Sample project · '+esc(domain)+'</h3>'+rows.slice(0,5).map(r=>{const c=change(r);return `<div class="row"><span>${esc(r.kw)}<br><small>${r.dev} · ${esc(r.loc)}</small></span><span class="pill">#${latest(r)??'NF'} ${c==='entered'?'· entered':c>0?'· ▲'+c:c<0?'· ▼'+(-c):''}</span></div>`}).join('')+'<p><small>Labeled sample positions — not live search data.</small></p>'}
+$('#loadBtn').onclick=()=>{let d=$('#domain').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!d.includes('.')){toast('Enter a valid domain');return}domain=d;save();render();toast('Sample project loaded for '+d)};
+$('#refreshBtn').onclick=()=>{rows.forEach(r=>{const cur=latest(r)??60;const next=Math.max(1,Math.min(100,cur+Math.round(Math.random()*8)-4));r.hist.push(next)});save();render();toast('Simulated refresh complete — sample positions only, no search engine was queried')};
+$('#resetBtn').onclick=()=>{rows=JSON.parse(JSON.stringify(SEED));selected=0;save();render();toast('Sample keywords reset')};
+$('#addKw').onclick=()=>{const kw=$('#newKw').value.trim();if(!kw){toast('Enter a keyword');return}
+ if(rows.some(r=>r.kw.toLowerCase()===kw.toLowerCase()&&r.dev===$('#newDev').value)){toast('That keyword and device are already tracked');return}
+ let pos=parseInt($('#newPos').value,10);if(!pos||pos<1||pos>100)pos=25;
+ rows.unshift({kw,dev:$('#newDev').value,loc:$('#newLoc').value.trim()||'Mumbai',hist:[pos+6,pos+3,pos]});selected=0;save();render();toast('Keyword added with sample history')};
+['q','devF','sortF'].forEach(id=>$('#'+id).addEventListener('input',render));
+$('#csvBtn').onclick=()=>{download('rank-tracker-sample.csv','keyword,device,location,position_sample,change\n'+filtered().map(r=>[`"${r.kw.replace(/"/g,'""')}"`,r.dev,`"${(r.loc||'').replace(/"/g,'""')}"`,latest(r)??'',change(r)??''].join(',')).join('\n'),'text/csv');toast('CSV exported')};
+$('#jsonBtn').onclick=()=>{download('rank-tracker-sample.json',JSON.stringify({domain,sample:true,keywords:rows},null,2),'application/json');toast('JSON exported')};
+$('#copyBtn').onclick=async()=>{const text=`Rank sample for ${domain}: ${rows.length} keywords, ${rows.filter(r=>latest(r)&&latest(r)<=10).length} in top 10. (Sample data)`;try{await navigator.clipboard.writeText(text);toast('Summary copied')}catch(e){toast(text)}};
+load();render();
+
+</script></body></html>
